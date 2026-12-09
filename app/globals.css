@@ -1,26 +1,67 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #1c2420;
+  --muted: #5d6a63;
+  --line: #d8ddd8;
+  --green: #17653f;
+  --green-bg: #e4f3ea;
+  --amber: #8a5a00;
+  --amber-bg: #fdf0d2;
+  --red: #a1281d;
+  --red-bg: #fbe3df;
+  --focus: #1d4ed8;
 }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.05rem; margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 62ch; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+.drop { display: block; border: 2px dashed var(--line); border-radius: 6px; padding: 28px; text-align: center; cursor: pointer; background: var(--panel); }
+.drop:hover { border-color: var(--muted); }
+.drop input { display: none; }
+.hint { color: var(--muted); font-size: .9rem; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.btn { border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 4px; cursor: pointer; }
+.btn.secondary { background: #fff; color: var(--ink); }
+.btn.good { background: var(--green); border-color: var(--green); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.preview { width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 4px; background: #fafafa; object-fit: contain; }
+
+.banner { border-radius: 6px; padding: 14px 16px; margin-bottom: 16px; font-weight: 600; border: 1px solid; }
+.banner.ready { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+.banner.review { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+.banner.blocked { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+.banner small { display: block; font-weight: 400; margin-top: 2px; }
+
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks li { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.checks li:first-child { border-top: 0; }
+.tag { font-size: .78rem; font-weight: 700; text-align: center; border-radius: 3px; padding: 2px 4px; height: fit-content; }
+.tag.block { background: var(--red-bg); color: var(--red); }
+.tag.review { background: var(--amber-bg); color: var(--amber); }
+.tag.info { background: #e8ecef; color: var(--muted); }
+
+.fields { display: grid; grid-template-columns: 150px 1fr 90px; gap: 6px 10px; align-items: center; }
+.fields label { font-size: .92rem; color: var(--muted); }
+.fields input { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.fields input.flag { border-color: var(--amber); background: #fffaf0; }
+.conf { font-size: .8rem; text-align: right; }
+.conf.high { color: var(--green); } .conf.medium { color: var(--amber); } .conf.low { color: var(--red); }
+
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.err { color: var(--red); font-weight: 600; }
+.confirm { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; }

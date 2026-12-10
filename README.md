@@ -124,6 +124,6 @@ Full log: [`docs/VERIFICATION_LOG.md`](docs/VERIFICATION_LOG.md). I made nine te
 7. **Handle multi-page and multi-invoice files**, and show the part of the page each field came from, so a clerk can verify in one glance.
 8. **Accessibility testing** (keyboard and screen reader) against WCAG 2.2 AA, and a short training note for clerks.
 
-## Demo: «FILL IN: link to your 3–5 minute video»
+## Demo: «https://drive.google.com/file/d/13b7gkMeyLSIr0h_mRQIqqBMukl3Yrnev/view?usp=drivesdk>>
 
 Suggested outline: upload `01-clean.pdf` (safe) → `02-arithmetic-error.pdf` (flagged with the reason) → `01` approved, then `03` blocked as a duplicate → `08-prompt-injection.pdf` blocked → `04-messy-scan.jpg` (messy scan) → edit a field and watch the verdict update.
